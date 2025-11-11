@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --background: #03040c;
+  --foreground: #f8fafc;
+  --accent: #5eead4;
+  --accent-strong: #0ea5e9;
+  --card: rgba(15, 23, 42, 0.68);
+  --card-border: rgba(148, 163, 184, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-night: var(--background);
+  --color-night-foreground: var(--foreground);
+  --color-night-accent: var(--accent);
+  --color-night-accent-strong: var(--accent-strong);
+  --color-night-card: var(--card);
+  --color-night-card-border: var(--card-border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #0f172a;
+    --foreground: #e2e8f0;
+    --accent: #38bdf8;
+    --accent-strong: #2563eb;
+    --card: rgba(15, 23, 42, 0.75);
+    --card-border: rgba(148, 163, 184, 0.45);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.noise-texture {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent
+        0);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent
+        100%);
+}
+
+.soft-glow {
+  box-shadow:
+    0 0 90px rgba(94, 234, 212, 0.25),
+    0 0 140px rgba(14, 165, 233, 0.2);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
